@@ -1,0 +1,659 @@
+/* --- CSS Variables & Design System --- */
+:root {
+    --bg-app: #0f172a;
+    --bg-panel: rgba(30, 41, 59, 0.7);
+    --border-color: rgba(255, 255, 255, 0.08);
+    
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-inverse: #0f172a;
+    
+    --primary: #ef4444; /* Rojo coral para salud cardíaca */
+    --primary-hover: #dc2626;
+    --primary-light: rgba(239, 68, 68, 0.15);
+    
+    --success: #10b981; /* Verde */
+    --success-light: rgba(16, 185, 129, 0.15);
+    
+    --warning: #f59e0b; /* Amarillo/naranja */
+    
+    --bot-msg-bg: #1e293b;
+    --user-msg-bg: #ef4444;
+    
+    --glass-blur: blur(16px);
+    --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Base Resets --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-app);
+    background-image: radial-gradient(circle at 10% 20%, rgba(239, 68, 68, 0.05) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.03) 0%, transparent 45%);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- App Layout --- */
+.app-container {
+    display: grid;
+    grid-template-columns: 280px 1fr 400px;
+    width: 96vw;
+    height: 92vh;
+    max-width: 1440px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: var(--glass-blur);
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.logo-icon {
+    font-size: 28px;
+    color: var(--primary);
+    filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.5));
+}
+
+.brand h2 {
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: -0.5px;
+}
+
+.badge {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.sidebar-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    overflow-x: hidden; /* Evita el scrollbar horizontal en la barra lateral */
+}
+
+.info-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.info-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.info-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.dataset-stats {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    overflow: hidden; /* Evita que el contenedor tenga barras de desplazamiento */
+}
+
+.dataset-stats h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px; /* Reducido de 8px a 6px para ahorrar espacio */
+    text-align: center;
+    width: 100%;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 8px 4px; /* Reducido padding horizontal a 4px */
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    min-width: 0; /* Permite comprimir el contenido */
+}
+
+.stat-val {
+    font-size: 15px; /* Reducido de 18px a 15px */
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stat-lbl {
+    font-size: 9px; /* Reducido de 10px a 9px */
+    color: var(--text-muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-footer {
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* --- Chat Area --- */
+.chat-area {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0; /* Importante: permite encoger el flex item dentro del grid */
+    overflow: hidden; /* Evita que desborde y empuje el input bar hacia afuera */
+    background: rgba(15, 23, 42, 0.2);
+}
+
+.chat-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-panel);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0; /* Asegura que la cabecera no se encoja */
+}
+
+.bot-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--primary-light);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    position: relative;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--success);
+    border: 2px solid var(--bg-app);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+.status-text {
+    font-size: 11px;
+    color: var(--success);
+    font-weight: 500;
+}
+
+.chat-actions button {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+
+.chat-actions button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Chat Messages --- */
+.chat-messages {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    min-height: 0; /* Permite encogerse dentro de chat-area para activar el scroll */
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-behavior: smooth;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.message {
+    max-width: 75%;
+    padding: 14px 18px;
+    border-radius: 18px;
+    line-height: 1.5;
+    font-size: 14px;
+    animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.message.bot {
+    background: var(--bot-msg-bg);
+    color: var(--text-main);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.message.user {
+    background: var(--user-msg-bg);
+    color: var(--text-main);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Quick Options --- */
+.quick-options {
+    padding: 0 24px 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-start;
+    flex-shrink: 0; /* Evita que el contenedor se encoja o desaparezca */
+}
+
+.quick-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 10px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    transition: var(--transition);
+    animation: fadeInUp 0.3s ease both;
+}
+
+.quick-btn:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: rgba(239, 68, 68, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.1);
+}
+
+/* --- Input Bar --- */
+.chat-input-area {
+    padding: 16px 24px 24px 24px;
+    background: rgba(15, 23, 42, 0.4);
+    border-top: 1px solid var(--border-color);
+    flex-shrink: 0; /* Evita que la barra de input colapse */
+}
+
+.chat-input-area form {
+    display: flex;
+    gap: 12px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    background: rgba(30, 41, 59, 0.5);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 14px 20px;
+    border-radius: 16px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.chat-input-area input:focus:not(:disabled) {
+    border-color: rgba(239, 68, 68, 0.5);
+    background: rgba(30, 41, 59, 0.8);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.chat-input-area input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.chat-input-area button {
+    background: var(--primary);
+    border: none;
+    color: var(--text-main);
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    transition: var(--transition);
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+}
+
+.chat-input-area button:hover:not(:disabled) {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.chat-input-area button:disabled {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* --- Typing Indicator --- */
+.typing-dots {
+    display: flex;
+    gap: 4px;
+    padding: 4px 0;
+    align-items: center;
+}
+
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1.0); }
+}
+
+/* --- Results Panel --- */
+.results-panel {
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border-color);
+    padding: 32px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.results-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.results-panel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.results-placeholder {
+    margin: auto;
+    text-align: center;
+    max-width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.placeholder-icon {
+    font-size: 48px;
+    color: var(--text-muted);
+    opacity: 0.3;
+}
+
+.results-placeholder h3 {
+    font-size: 18px;
+    color: var(--text-main);
+}
+
+.results-placeholder p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Risk Gauge --- */
+.gauge-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 24px 0;
+}
+
+.gauge {
+    position: relative;
+    width: 200px;
+    height: 100px;
+    overflow: hidden;
+}
+
+.gauge-body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.gauge-fill {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, var(--success), var(--warning), var(--primary));
+    transform-origin: center top;
+    transform: rotate(0deg);
+    transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gauge-cover {
+    position: absolute;
+    top: 15%;
+    left: 15%;
+    width: 70%;
+    height: 140%;
+    background: #141c2f;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 24px;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.gauge-label {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* --- Report Markdown Styling --- */
+.report-box {
+    background: rgba(15, 23, 42, 0.3);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.report-box h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.report-box p {
+    margin-bottom: 12px;
+}
+
+.report-box ul {
+    margin-left: 18px;
+    margin-bottom: 16px;
+}
+
+.report-box li {
+    margin-bottom: 8px;
+}
+
+.report-box strong {
+    color: var(--text-main);
+}
+
+/* --- Parameters List --- */
+.parameters-box h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.parameter-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.parameter-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.param-name {
+    color: var(--text-muted);
+}
+
+.param-val {
+    font-weight: 600;
+}
+
+.param-default {
+    color: var(--warning);
+    font-size: 9px;
+    margin-left: 6px;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    background: rgba(245, 158, 11, 0.05);
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+    .app-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+    }
+    
+    .sidebar {
+        display: none; /* Ocultar sidebar en móviles/tablets para priorizar chat */
+    }
+    
+    .results-panel {
+        display: none; /* Se mostraría como modal o pestaña extra, o al final */
+    }
+    
+    /* Cuando se muestre el resultado en móvil, ocultamos el chat */
+    .app-container.show-results .chat-area {
+        display: none;
+    }
+    .app-container.show-results .results-panel {
+        display: flex;
+        width: 100%;
+        border-left: none;
+    }
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CorAI - Asistente de Salud Cardíaca</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Información general -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-heart-pulse logo-icon"></i>
+                <h2>CorAI</h2>
+                <span class="badge">Local AI</span>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="info-card">
+                    <h3>¿Qué es CorAI?</h3>
+                    <p>Es un asistente virtual interactivo que utiliza un modelo de Machine Learning (Random Forest) entrenado con <strong>1,025 registros clínicos</strong> para evaluar la probabilidad de riesgo cardiovascular.</p>
+                </div>
+                
+                <div class="info-card">
+                    <h3>Privacidad Total 🔒</h3>
+                    <p>Tus datos médicos se procesan <strong>100% de forma local</strong> en tu computadora. No se envía información a servidores externos ni se requiere internet.</p>
+                </div>
+
+                <div class="dataset-stats">
+                    <h3>Estadísticas del Dataset</h3>
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <span class="stat-val">1025</span>
+                            <span class="stat-lbl">Registros</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val">14</span>
+                            <span class="stat-lbl">Variables</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val">99%</span>
+                            <span class="stat-lbl">Precisión</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <p>Desarrollado de forma local &bull; 2026</p>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="bot-info">
+                    <div class="avatar">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="status-dot online"></span>
+                    </div>
+                    <div>
+                        <h3>CorAI</h3>
+                        <p class="status-text">Asistente Clínico Activo</p>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button id="btn-reset" title="Reiniciar conversación">
+                        <i class="fa-solid fa-rotate-right"></i> Reiniciar
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Chat Log -->
+            <div class="chat-messages" id="chat-messages">
+                <!-- Las burbujas de chat se insertarán dinámicamente aquí -->
+            </div>
+            
+            <!-- Quick Options Container -->
+            <div class="quick-options" id="quick-options">
+                <!-- Botones de respuesta rápida (Sí/No, Femenino/Masculino, etc.) -->
+            </div>
+
+            <!-- Input Bar -->
+            <footer class="chat-input-area">
+                <form id="chat-form" autocomplete="off">
+                    <input type="text" id="user-input" placeholder="Escribe tu respuesta aquí...">
+                    <button type="submit" id="btn-send">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </footer>
+        </main>
+
+        <!-- Results Panel (Visible al finalizar la encuesta) -->
+        <section class="results-panel" id="results-panel">
+            <div class="results-placeholder" id="results-placeholder">
+                <i class="fa-solid fa-stethoscope placeholder-icon"></i>
+                <h3>Evaluación de Riesgo</h3>
+                <p>Completa el cuestionario interactivo con CorAI para calcular tu porcentaje de riesgo y obtener tu reporte de salud detallado.</p>
+            </div>
+            
+            <div class="results-content hidden" id="results-content">
+                <h2>Resultado del Análisis</h2>
+                
+                <!-- Medidor de Riesgo (Gauge) -->
+                <div class="gauge-container">
+                    <div class="gauge">
+                        <div class="gauge-body">
+                            <div class="gauge-fill" id="gauge-fill"></div>
+                            <div class="gauge-cover" id="gauge-cover">0%</div>
+                        </div>
+                    </div>
+                    <p class="gauge-label">Riesgo Estimado</p>
+                </div>
+
+                <!-- Reporte en Markdown -->
+                <div class="report-box" id="report-box">
+                    <!-- El reporte de texto dinámico se inyectará aquí -->
+                </div>
+
+                <!-- Detalles de parámetros utilizados -->
+                <div class="parameters-box">
+                    <h3>Variables Utilizadas</h3>
+                    <ul class="parameter-list" id="parameter-list">
+                        <!-- Valores ingresados y por defecto se listarán aquí -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
